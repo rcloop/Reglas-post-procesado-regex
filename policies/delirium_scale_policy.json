@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "description": "Negative-only filter for delirium lexicon hits inside screening scales. Does not add positives from scale scores; clinical detection stays on lexicon + composition + onset. Nu-DESC: negative by default; only score >= 4 is positive (suppresses Delirio in anchor unless score >= 4).",
+  "score_window_chars": 120,
+  "scales": {
+    "delirio_nudesc": {
+      "anchor_patterns": [
+        "delirio\\s*-\\s*nudesc",
+        "delirio\\s+nudesc",
+        "puntuaci[oó]n\\s+escala\\s+delirio[- ]?nudesc"
+      ],
+      "positive_min_score": 4,
+      "positive_labels": ["positivo", "positive"],
+      "negative_labels": ["negativo", "negative"]
+    },
+    "icdsc": {
+      "anchor_patterns": [
+        "\\bicdsc\\b",
+        "intensive\\s+care\\s+delirium\\s+screening"
+      ],
+      "positive_min_score": 4,
+      "negative_max_score": 3,
+      "positive_labels": ["positivo", "positive"],
+      "negative_labels": ["negativo", "negative"]
+    },
+    "cam_icu": {
+      "anchor_patterns": [
+        "cam\\s*[- ]?\\s*icu",
+        "confusion\\s+assessment\\s+method"
+      ],
+      "positive_labels": ["positivo", "positive", "pos"],
+      "negative_labels": ["negativo", "negative", "neg"]
+    }
+  }
+}

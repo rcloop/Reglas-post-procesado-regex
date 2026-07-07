@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegexEvidenceEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pipeline",
+    "condition",
+    "patient_id",
+    "doc_id",
+    "label",
+    "prediction",
+    "positives",
+    "negated"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "pipeline": { "type": "string", "description": "Producer identifier, e.g. asma-regex" },
+    "condition": { "type": "string", "description": "Condition name (display / run context)" },
+    "patient_id": { "type": "string" },
+    "doc_id": { "type": "string", "description": "Document identifier (e.g. filename)" },
+    "label": { "type": "integer", "enum": [0, 1] },
+    "prediction": { "type": "integer", "enum": [0, 1] },
+    "positives": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Normalized dictionary terms found as non-negated"
+    },
+    "negated": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Normalized dictionary terms found but negated"
+    },
+    "terms_source": { "type": ["string", "null"], "description": "Path to terms file or 'tfidf'" }
+    ,
+    "match_details": {
+      "type": "array",
+      "description": "Optional detailed matches (exact/fuzzy + score).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "negated", "match_type"],
+        "properties": {
+          "term": { "type": "string" },
+          "negated": { "type": "boolean" },
+          "match_type": { "type": "string", "enum": ["exact", "fuzzy"] },
+          "score": { "type": ["number", "null"] },
+          "eligible_for_graph": {
+            "type": "boolean",
+            "description": "If false, this match must NOT be consumed by the graph pipeline (e.g. fuzzy matches)."
+          },
+          "context": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "description": "Optional ConText-like context modifiers (temporality/experiencer) derived from external trigger lists.",
+            "required": ["experiencer", "temporality", "triggers"],
+            "properties": {
+              "experiencer": { "type": "string", "enum": ["patient", "family_member", "other"] },
+              "temporality": { "type": "string", "enum": ["present", "history_of", "future"] },
+              "triggers": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["experiencer", "temporality"],
+                "properties": {
+                  "experiencer": { "type": ["string", "null"] },
+                  "temporality": { "type": ["string", "null"] }
+                }
+              }
+            }
+          }
+          ,
+          "negex": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "description": "Optional NegEx explanation (trigger + distance) for auditing.",
+            "required": ["negated", "trigger", "direction", "strength", "distance_tokens"],
+            "properties": {
+              "negated": { "type": "boolean" },
+              "trigger": { "type": ["string", "null"] },
+              "direction": { "type": ["string", "null"], "enum": ["preceding", "following", null] },
+              "strength": { "type": ["string", "null"], "enum": ["strong", "normal", null] },
+              "distance_tokens": { "type": ["integer", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "description": "Data-driven lexicon pruning using terms_coverage_report.csv. Tune thresholds per cohort.",
+  "policy": {
+    "min_docs": 5,
+    "max_pct_in_label0_docs": 0.85,
+    "max_pct_negated_docs": 1.0,
+    "keep_terms_without_coverage": true,
+    "always_keep_terms": []
+  }
+}

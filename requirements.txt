@@ -1,0 +1,7 @@
+# Runtime for engines/scripts when copied into a host regex project.
+# The host project must also provide negex_engine, concept_composition, etc.
+
+pandas>=2.0
+spacy>=3.7
+nltk>=3.8
+es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl

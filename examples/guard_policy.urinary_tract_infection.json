@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "slugs": {
+    "urinary_tract_infection": {
+      "compose_excluders": [
+        "\\bbacteriuria asintom[aá]tic[ao]\\b",
+        "\\burinocultivo pendiente\\b(?!.{0,80}\\b(?:positiv|crecimiento|e\\.? coli))",
+        "\\bsin s[ií]ntomas urinarios\\b",
+        "\\bdisuria aislada\\b",
+        "\\bsondaje urinario\\b(?!.{0,100}\\b(?:infecci|itu|urocultivo positiv|cistitis))",
+        "\\bretirada de sonda\\b(?!.{0,120}\\b(?:infecci|itu|urocultivo positiv))"
+      ],
+      "anchor_words": [
+        "itu",
+        "ivu",
+        "urinari",
+        "cistitis",
+        "pielonefritis",
+        "urocultivo"
+      ],
+      "weak_literals": {
+        "disuria": {
+          "requires_any_in_note": [
+            "itu",
+            "ivu",
+            "infeccion urinaria",
+            "infección urinaria",
+            "urocultivo",
+            "cistitis",
+            "pielonefritis",
+            "e\\.? coli",
+            "klebsiella",
+            "enterococc",
+            "sedimento",
+            "bacteriuria",
+            "antibiot"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "itu\\b",
+          "ivu\\b",
+          "infecci[oó]n.{0,25}urinari",
+          "cistitis",
+          "pielonefritis"
+        ],
+        "local_negation_patterns": [
+          "descartad",
+          "sin infecci[oó]n urinaria",
+          "bacteriuria asintomatic",
+          "urocultivo negativ"
+        ],
+        "differential_patterns": [
+          "sospecha de",
+          "compatible con"
+        ],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": [
+          "descartad",
+          "urocultivo negativ",
+          "sin infecci[oó]n urinaria",
+          "bacteriuria asintomatic"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "NegEx-MES mapping policy",
+  "version": "1.0",
+  "source": {
+    "name": "NegEx-MES",
+    "doi": "10.5281/zenodo.2542567",
+    "repo": "https://github.com/PlanTL-SANIDAD/NegEx-MES"
+  },
+  "description": "Policy to map NegEx-MES modifier types to the polarity values used by the graph/normalization stage.",
+  "mapping": {
+    "negPhrases": "absent",
+    "postNegPhrases": "uncertain",
+    "pseNegPhrases": "uncertain",
+    "conjunctions": "uncertain"
+  },
+  "notes": [
+    "NegEx-MES explicitly describes postNegPhrases and pseNegPhrases as less strict / doubtful modifiers.",
+    "This policy is applied in the graph stage when interpreting evidence; the regex stage remains purely lexical + NegEx-style negation."
+  }
+}
+

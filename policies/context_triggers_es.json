@@ -1,0 +1,54 @@
+{
+  "name": "CT-EBM-SP v2 derived context triggers (ES)",
+  "schema_version": "1.0",
+  "source": {
+    "name": "CT-EBM-SP (version 2)",
+    "zenodo_record": "13880599",
+    "notes": "Triggers are automatically derived from the corpus annotations (experiencer + event temporality). The corpus itself must NOT be committed to this repo."
+  },
+  "derivation": {
+    "script": "scripts/derive_context_triggers_from_ct_ebm_sp_v2.py",
+    "parameters": {
+      "window_tokens": 6,
+      "max_ngram": 4,
+      "min_support": 20,
+      "min_precision": 0.9
+    },
+    "generated_at": null
+  },
+  "triggers": {
+    "experiencer": {
+      "family_member_preceding": [],
+      "other_preceding": []
+    },
+    "temporality": {
+      "history_of_preceding": [
+        "habia presentado",
+        "habian presentado",
+        "había presentado",
+        "habían presentado",
+        "como complicacion presento",
+        "como complicacion presento un",
+        "como complicación presentó",
+        "como complicación presentó un",
+        "complicacion presento",
+        "complicación presentó",
+        "presento como complicacion",
+        "presentó como complicación",
+        "antecedente de",
+        "antecedentes de",
+        "antecedente personal de",
+        "como antecedente",
+        "como antecedentes",
+        "historia previa de",
+        "previo episodio de",
+        "episodio previo de"
+      ],
+      "future_preceding": []
+    }
+  },
+  "manual_additions": {
+    "history_of_preceding": "Manually curated phrases (preterite + 'antecedente de' family) targeting paralytic_ileus FPs that are historical complications of prior admissions. Conservative: multi-word only to avoid suppressing current-admission preterite mentions."
+  }
+}
+

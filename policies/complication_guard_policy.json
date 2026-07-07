@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "description": "Per-slug span guards, weak-literal co-occurrence, patient resolution veto, and compose excluders. Arrhythmia, delirium, and paralytic_ileus keep dedicated modules; this file covers the remaining slugs.",
+  "slugs": {
+    "aki": {
+      "compose_excluders": [
+        "\\benfermedad renal cr[oó]nic[ao]\\b",
+        "\\berc\\s+estable\\b",
+        "\\bfunci[oó]n renal (?:basal|habitual)\\b",
+        "\\briñ[oó]n poliquistico\\b",
+        "\\btrasplante renal\\b",
+        "\\bdi[aá]lisis cr[oó]nic[ao]\\b",
+        "\\bhemodialisis cr[oó]nic[ao]\\b"
+      ],
+      "anchor_words": ["aki", "ira", "anuria", "oliguria", "creatinina", "insuficiencia", "renal"],
+      "abbrev_span_guards": [
+        {
+          "literal_norm": "ira",
+          "literal_max_len": 3,
+          "suppress_if_context_matches": [
+            "\\bira\\s+ritual\\b",
+            "\\bsin\\s+ira\\b",
+            "\\bcon\\s+ira\\b"
+          ],
+          "keep_if_context_matches": [
+            "renal",
+            "creatinin",
+            "oligur",
+            "anur",
+            "aki\\b",
+            "insuficiencia",
+            "fallo renal",
+            "lesion renal",
+            "kdigo",
+            "filtrad",
+            "diuresis",
+            "urem",
+            "postoperator",
+            "postop"
+          ]
+        }
+      ],
+      "weak_literals": {
+        "oliguria": {
+          "requires_any_in_note": [
+            "aki",
+            "ira",
+            "lesion renal",
+            "insuficiencia renal",
+            "creatinina",
+            "filtrado glomerular",
+            "anuria",
+            "fallo renal",
+            "kdigo"
+          ]
+        },
+        "creatinina": {
+          "requires_any_in_note": [
+            "aki",
+            "ira",
+            "lesion renal",
+            "insuficiencia renal",
+            "oligur",
+            "anuria",
+            "fallo renal",
+            "renal agud",
+            "kdigo",
+            "filtrado",
+            "urem",
+            "diuresis"
+          ]
+        },
+        "insuficiencia": {
+          "requires_any_in_note": [
+            "renal",
+            "aki",
+            "ira",
+            "creatinina",
+            "oligur",
+            "aguda",
+            "postoperator"
+          ]
+        }
+      }
+    },
+    "ards": {
+      "compose_excluders": [
+        "\\bsobrecarga h[ií]dric[ao]\\b",
+        "\\bedema pulmonar cardiog[eé]nic[ao]\\b",
+        "\\batelectasia\\b(?!.{0,40}\\bards\\b)",
+        "\\bfallo cardiaco\\b(?!.{0,60}\\bards\\b)"
+      ],
+      "anchor_words": ["ards", "distres", "distrés", "sdra"]
+    },
+    "anastomotic_leak": {
+      "compose_excluders": [
+        "\\bsin (?:fuga|leak)\\b",
+        "\\bfuga (?:descartad|descartada|no)\\b",
+        "\\bleak test negativ",
+        "\\bcontraste (?:sin|no) (?:fuga|extravas)",
+        "\\banastomosis (?:íntegra|integra|correcta)\\b"
+      ],
+      "anchor_words": ["fuga", "leak", "anastomot", "dehiscencia"],
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "(?:fuga|leak)\\s+anastom[oó]tic",
+          "anastomotic\\s+leak",
+          "dehiscencia\\s+de\\s+anastomosis"
+        ],
+        "local_negation_patterns": [
+          "descartad",
+          "sin fuga",
+          "leak test negativ",
+          "no (?:hay )?fuga"
+        ],
+        "differential_patterns": [
+          "sospecha de",
+          "compatible con",
+          "versus",
+          "\\bvs\\.?\\b"
+        ],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": [
+          "descartad",
+          "sin fuga",
+          "leak test negativ",
+          "anastomosis (?:íntegra|integra)"
+        ]
+      }
+    },
+    "cardiac_arrest": {
+      "compose_excluders": [
+        "\\bpcr\\s*[:=]\\s*\\d",
+        "\\bpcr\\s+\\d+\\s*(?:mg|/l|mg/l)",
+        "\\bpcr\\s+negativ",
+        "\\bprote[ií]na\\s+c\\s+reactiva\\b",
+        "\\breacci[oó]n\\s+en\\s+cadena\\b",
+        "\\bpolimerasa\\b"
+      ],
+      "anchor_words": ["parada", "arrest", "cese", "reanimacion", "reanimación"],
+      "abbrev_span_guards": [
+        {
+          "literal_norm": "pcr",
+          "literal_max_len": 3,
+          "suppress_if_context_matches": [
+            "\\bpcr\\s*[:=]\\s*\\d",
+            "\\bpcr\\s+\\d",
+            "\\bprote[ií]na\\s+c",
+            "\\bpolimerasa",
+            "\\bpcr\\s+negativ"
+          ],
+          "keep_if_context_matches": [
+            "\\bparada",
+            "\\barrest",
+            "\\breanim",
+            "\\bcese\\s+de\\s+la\\s+actividad"
+          ]
+        }
+      ]
+    },
+    "cardiogenic_pulmonary_edema": {
+      "compose_excluders": [
+        "\\bic[cç] cr[oó]nic[ao]\\b",
+        "\\binsuficiencia cardiaca cr[oó]nic[ao]\\b",
+        "\\bedema (?:de|en) (?:miembros|piernas)\\b",
+        "\\bdisnea de reposo cr[oó]nic[ao]\\b"
+      ],
+      "anchor_words": ["edema", "cardiog", "pulmonar", "congestion", "congestión"]
+    },
+    "dvt": {
+      "compose_excluders": [
+        "\\btvp cr[oó]nic[ao]\\b",
+        "\\btrombosis (?:previa|antigua)\\b",
+        "\\banticoagulad[oa] por tvp\\b",
+        "\\bportador[ao]? de tvp\\b"
+      ],
+      "anchor_words": ["tvp", "trombosis", "venosa", "fleb", "trombo"]
+    },
+    "gi_bleeding": {
+      "compose_excluders": [
+        "\\bhemorragia (?:digestiva )?resuelt",
+        "\\bmelena(?:s)? (?:antigu|prev)",
+        "\\bhematemesis (?:resuelt|prev)",
+        "\\bsin (?:sangrado|hemorragia)\\b",
+        "\\bno (?:hay )?sangrado activo\\b"
+      ],
+      "anchor_words": ["hemorragia", "sangrado", "melena", "hematemesis", "digestiv"],
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "hemorragia\\s+(?:digestiva|gastrointestinal|gi)",
+          "sangrado\\s+(?:digestivo|gastrointestinal|activo)",
+          "melena",
+          "hematemesis"
+        ],
+        "local_negation_patterns": ["resuelt", "descartad", "sin sangrado", "sin hemorragia"],
+        "differential_patterns": ["sospecha de", "compatible con", "\\bvs\\.?\\b"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["resuelt", "descartad", "sin sangrado activo"]
+      }
+    },
+    "infection_uncertain_origin": {
+      "compose_excluders": [
+        "\\bcolonizaci[oó]n\\b",
+        "\\bportador (?:rectal|nasal)\\b",
+        "\\bsin criterios de sepsis\\b",
+        "\\bno (?:cumple|reúne) criterios sepsis\\b",
+        "\\bsin (?:datos|criterios) de sepsis\\b",
+        "\\bsense dades de sepsis\\b",
+        "\\breactante de fase aguda aislado\\b",
+        "\\bbacteriemia\\s+realizad",
+        "\\bbacteriemia\\s+(?:zero|0)\\b",
+        "\\brealizad[ao]\\s+bacteriemia\\b",
+        "\\bbacteriemia\\s+anterior\\b",
+        "\\bcontrol de bacteriemia\\b",
+        "\\bhigiene\\s+(?:corporal|bucodental).{0,40}\\bbacteriemia\\b",
+        "\\bhemocultivo\\s+negativ",
+        "\\bingreso por sepsis\\b",
+        "\\bingresa por sepsis\\b",
+        "\\bingr[eé]s per sepsis\\b",
+        "\\b(?:1[º°o]|primer)\\s*d[ií]a\\s+ingreso\\s+sepsis\\b",
+        "\\breingresa por\\b.{0,50}\\bsepsis\\b",
+        "\\bjet de origen incierto\\b",
+        "\\bhallazgo de.{0,40}origen incierto\\b",
+        "\\bbacteriemia\\s+(?:por|en)\\s+.{0,50}\\s+en\\s+20\\d{2}\\b"
+      ],
+      "anchor_words": ["sepsis", "septic", "choque", "shock", "origen", "incierto", "bacteriemia", "bacteremia"],
+      "weak_literals": {
+        "bacteriemia": {
+          "requires_any_in_note": [
+            "sepsis",
+            "septic",
+            "choque",
+            "shock",
+            "hemocultivo positiv",
+            "hc positiv",
+            "crecimiento",
+            "aislamiento",
+            "origen inciert",
+            "foco no"
+          ],
+          "exclude_when_any_in_note": [
+            "bacteriemia\\s+(?:zero|0)\\b",
+            "bacteriemia\\s+realizad",
+            "realizad[ao]\\s+bacteriemia",
+            "higiene.{0,50}bacteriemia\\s+(?:zero|0)",
+            "pr[oó]xima.{0,30}bacteriemia"
+          ]
+        },
+        "bacteremia": {
+          "requires_any_in_note": [
+            "sepsis",
+            "septic",
+            "choque",
+            "shock",
+            "hemocultivo positiv",
+            "hc positiv",
+            "crecimiento"
+          ],
+          "exclude_when_any_in_note": [
+            "bacteremia\\s+(?:zero|0)\\b",
+            "bacteremia\\s+realizad",
+            "realizad[ao]\\s+bacteremia"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "sepsis",
+          "s[eè]psia",
+          "choque\\s+s[eé]ptic",
+          "shock\\s+septic",
+          "septic\\s+shock",
+          "infecci[oó]n\\s+de\\s+origen\\s+incierto",
+          "infecci[oó]n\\s+sist[eé]mica",
+          "bacteriemia"
+        ],
+        "local_negation_patterns": [
+          "descartad",
+          "sin sepsis",
+          "no sepsis",
+          "sin criterios de sepsis",
+          "sin datos de sepsis",
+          "sense dades de sepsis",
+          "bacteriemia (?:zero|0|anterior)",
+          "control de bacteriemia",
+          "(?:zero|0)\\b",
+          "realizad[ao]\\s*$",
+          "higiene.{0,40}\\s*$"
+        ],
+        "differential_patterns": ["sospecha de", "compatible con", "\\bvs\\.?\\b"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": [
+          "descartad",
+          "sin sepsis",
+          "hemocultivo negativ",
+          "no sepsis",
+          "sin criterios de sepsis",
+          "sin datos de sepsis"
+        ]
+      }
+    },
+    "bacteremia": {
+      "compose_excluders": [
+        "\\bhemocultivo (?:contaminado|probable contamin)",
+        "\\bcontaminaci[oó]n\\b.{0,30}\\bhemocultivo\\b",
+        "\\bun (?:solo )?frasco positivo\\b",
+        "\\bcoagulasa negativ[ao]\\b.{0,40}\\bcontamin"
+      ],
+      "anchor_words": ["bacteriemia", "bacteremia", "hemocultivo", "bloodstream"],
+      "weak_literals": {
+        "hemocultivo": {
+          "requires_any_in_note": [
+            "positiv",
+            "bacteriemia",
+            "bacteremia",
+            "crecimiento",
+            "sepsis",
+            "germen",
+            "estafilococo",
+            "enterococc",
+            "e\\.? coli",
+            "klebsiella"
+          ]
+        }
+      }
+    },
+    "ami": {
+      "compose_excluders": [
+        "\\biam (?:previo|antiguo|cr[oó]nic)\\b",
+        "\\binfarto (?:previo|antiguo)\\b",
+        "\\bcicatriz de infarto\\b",
+        "\\bantecedente de iam\\b"
+      ],
+      "anchor_words": ["infarto", "iam", "miocardio", "stemi", "nstemi"]
+    },
+    "mins": {
+      "compose_excluders": [
+        "\\btroponina (?:basal|cr[oó]nic)\\b",
+        "\\bsin elevaci[oó]n (?:de )?troponina\\b",
+        "\\bno (?:hay )?lesi[oó]n mioc[aá]rdica\\b"
+      ],
+      "anchor_words": ["mins", "troponina", "miocard", "lesion"]
+    },
+    "pneumonia": {
+      "compose_excluders": [
+        "\\batelectasia (?:basal|bibasal)\\b(?!.{0,50}\\bneumon)",
+        "\\bneumon[ií]a resuelt",
+        "\\bsin consolidaci[oó]n\\b",
+        "\\bno (?:hay )?infiltrado (?:neumon|infeccios)\\b",
+        "\\bcolonizaci[oó]n (?:traqueal|respiratoria)\\b"
+      ],
+      "anchor_words": ["neumonia", "neumonía", "pneumonia", "vap", "nosocomial", "infiltrad", "consolidaci"],
+      "weak_literals": {
+        "infiltrad": {
+          "requires_any_in_note": [
+            "neumon",
+            "pneumon",
+            "vap",
+            "infecci",
+            "respirator",
+            "consolidaci",
+            "antibiot",
+            "basal",
+            "lobar",
+            "nosocomial",
+            "postoperator",
+            "radiograf",
+            "rx torax",
+            "rx tórax"
+          ]
+        },
+        "consolidaci": {
+          "requires_any_in_note": [
+            "neumon",
+            "pneumon",
+            "vap",
+            "infecci",
+            "respirator",
+            "infiltrad",
+            "antibiot",
+            "nosocomial",
+            "postoperator"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "neumon[ií]a",
+          "pneumonia",
+          "\\bvap\\b",
+          "infecci[oó]n respiratoria",
+          "bronconeumon",
+          "infiltrad(?:o|os)?\\s+(?:pulmon|bibasal|basal|biapical)"
+        ],
+        "local_negation_patterns": ["neumon[ií]a resuelt", "descartad", "sin neumon", "atelectasia aislada"],
+        "differential_patterns": ["sospecha de", "compatible con", "\\bvs\\.?\\b"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["neumon[ií]a resuelt", "descartad", "sin consolidacion", "sin infiltrado"]
+      }
+    },
+    "postoperative_hemorrhage": {
+      "compose_excluders": [
+        "\\banemia cr[oó]nic[ao]\\b",
+        "\\bhb (?:estable|basal)\\b",
+        "\\bsin (?:sangrado|hemorragia) activ[ao]\\b",
+        "\\bhemorragia (?:resuelt|controlad)\\b",
+        "\\bsangrado (?:menstrual|nasal)\\b"
+      ],
+      "anchor_words": ["hemorragia", "postoperator", "sangrado", "transfusion", "transfusión", "hemoglobin"],
+      "weak_literals": {
+        "sangrado": {
+          "requires_any_in_note": [
+            "postoperator",
+            "postquirurg",
+            "postop",
+            "post op",
+            "transfus",
+            "hemoglobin",
+            "hematocrit",
+            "hemat[ií]es",
+            "hemorragia",
+            "hemost",
+            "reinterven",
+            "perdida de sangre",
+            "anemiz",
+            "72 h",
+            "72h"
+          ]
+        },
+        "transfusion": {
+          "requires_any_in_note": [
+            "sangr",
+            "hemorrag",
+            "hemoglobin",
+            "hematocrit",
+            "postoperator",
+            "postquirurg",
+            "anemiz",
+            "hemat[ií]es",
+            "concentrado"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "hemorragia\\s+postoperator",
+          "sangrado\\s+postoperator",
+          "hemorragia\\s+po\\b"
+        ],
+        "local_negation_patterns": ["resuelt", "controlad", "sin sangrado activo"],
+        "differential_patterns": ["sospecha de"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["resuelt", "controlad", "sin sangrado activo"]
+      }
+    },
+    "pulmonary_embolism": {
+      "compose_excluders": [
+        "\\bexploraci[oó]n (?:f[ií]sica )?pe\\s*:\\s",
+        "\\bpe\\s*:\\s*normal\\b",
+        "\\bpef\\b",
+        "\\bcapacidad pulmonar\\b"
+      ],
+      "anchor_words": ["embolia", "embolismo", "tep", "tromboembol", "pulmonar"],
+      "abbrev_span_guards": [
+        {
+          "literal_norm": "pe",
+          "literal_max_len": 2,
+          "suppress_if_context_matches": [
+            "\\bpe\\s*:",
+            "\\bexploraci[oó]n.{0,20}\\bpe\\b",
+            "\\bpe\\s+normal\\b",
+            "\\bpef\\b"
+          ],
+          "keep_if_context_matches": [
+            "embolia",
+            "embolismo",
+            "tep\\b",
+            "tromboembol",
+            "angio[- ]?tc",
+            "angiotc",
+            "ventilaci[oó]n.perfusi[oó]n"
+          ]
+        },
+        {
+          "literal_norm": "ep",
+          "literal_max_len": 2,
+          "suppress_if_context_matches": ["\\bep\\s*:", "\\bexploraci[oó]n.{0,20}\\bep\\b"],
+          "keep_if_context_matches": ["embolia", "embolismo", "tep\\b", "pulmonar"]
+        }
+      ]
+    },
+    "stroke": {
+      "compose_excluders": [
+        "\\bavc (?:previo|antiguo|cr[oó]nic)\\b",
+        "\\bictus (?:previo|antiguo)\\b",
+        "\\bsecuela(?:s)? (?:de )?(?:avc|ictus)\\b",
+        "\\bhemiparesia cr[oó]nic[ao]\\b"
+      ],
+      "anchor_words": ["ictus", "avc", "stroke", "accidente cerebrovascular", "isquem"]
+    },
+    "ssi_superficial": {
+      "compose_excluders": [
+        "\\bherida (?:quir[uú]rgica )?sin signos de infecci[oó]n\\b",
+        "\\bcicatriz (?:correcta|normal|buen aspecto)\\b",
+        "\\bsin eritema\\b.{0,30}\\bherida\\b",
+        "\\bisq superficial descartad"
+      ],
+      "anchor_words": ["infeccion", "infección", "isq", "herida", "incision", "incisión", "superficial"],
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "infecci[oó]n.{0,30}(?:superficial|incision|incisi[oó]n|herida)",
+          "isq\\s+superficial"
+        ],
+        "local_negation_patterns": ["descartad", "sin signos de infeccion", "cicatriz correcta"],
+        "differential_patterns": ["sospecha de"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["descartad", "sin signos de infeccion", "resuelt"]
+      }
+    },
+    "ssi_deep": {
+      "compose_excluders": [
+        "\\bherida profunda sin colecci[oó]n\\b",
+        "\\bsin signos de infecci[oó]n profunda\\b",
+        "\\bisq profunda descartad"
+      ],
+      "anchor_words": ["infeccion", "infección", "isq", "profund", "fascia", "musculo", "músculo"],
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "infecci[oó]n.{0,30}profund",
+          "isq\\s+profund"
+        ],
+        "local_negation_patterns": ["descartad", "sin signos de infeccion"],
+        "differential_patterns": ["sospecha de"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["descartad", "sin coleccion", "resuelt"]
+      }
+    },
+    "ssi_organ_space": {
+      "compose_excluders": [
+        "\\bcolecci[oó]n (?:est[eé]ril|no infectad)\\b",
+        "\\bsin signos de infecci[oó]n (?:de )?(?:[oó]rgano|espacio)\\b",
+        "\\bisq (?:[oó]rgano|organ).{0,20}descartad"
+      ],
+      "anchor_words": ["infeccion", "infección", "isq", "organ", "órgano", "espacio", "absceso"],
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "infecci[oó]n.{0,40}(?:[oó]rgano|espacio|absceso)",
+          "isq\\s+(?:[oó]rgano|organ)"
+        ],
+        "local_negation_patterns": ["descartad", "sin signos de infeccion", "esteril"],
+        "differential_patterns": ["sospecha de"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": ["descartad", "resuelt", "sin coleccion infect"]
+      }
+    },
+    "urinary_tract_infection": {
+      "compose_excluders": [
+        "\\bbacteriuria asintom[aá]tic[ao]\\b",
+        "\\burinocultivo pendiente\\b(?!.{0,80}\\b(?:positiv|crecimiento|e\\.? coli))",
+        "\\bsin s[ií]ntomas urinarios\\b",
+        "\\bdisuria aislada\\b",
+        "\\bsondaje urinario\\b(?!.{0,100}\\b(?:infecci|itu|urocultivo positiv|cistitis))",
+        "\\bretirada de sonda\\b(?!.{0,120}\\b(?:infecci|itu|urocultivo positiv))"
+      ],
+      "anchor_words": ["itu", "ivu", "urinari", "cistitis", "pielonefritis", "urocultivo"],
+      "weak_literals": {
+        "disuria": {
+          "requires_any_in_note": [
+            "itu",
+            "ivu",
+            "infeccion urinaria",
+            "infección urinaria",
+            "urocultivo",
+            "cistitis",
+            "pielonefritis",
+            "e\\.? coli",
+            "klebsiella",
+            "enterococc",
+            "sedimento",
+            "bacteriuria",
+            "antibiot"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "itu\\b",
+          "ivu\\b",
+          "infecci[oó]n.{0,25}urinari",
+          "cistitis",
+          "pielonefritis"
+        ],
+        "local_negation_patterns": [
+          "descartad",
+          "sin infecci[oó]n urinaria",
+          "bacteriuria asintomatic",
+          "urocultivo negativ"
+        ],
+        "differential_patterns": ["sospecha de", "compatible con"],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": [
+          "descartad",
+          "urocultivo negativ",
+          "sin infecci[oó]n urinaria",
+          "bacteriuria asintomatic"
+        ]
+      }
+    }
+  }
+}

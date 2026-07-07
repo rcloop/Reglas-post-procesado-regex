@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "slugs": {
+    "infection_uncertain_origin": {
+      "window_chars": 90,
+      "listing_window_chars": 260,
+      "reject_preoperative_history_mentions": true,
+      "always_count_literals": [
+        "septic shock",
+        "shock septico",
+        "shock septic",
+        "choque septico",
+        "choque séptico",
+        "infeccion de origen incierto",
+        "infección de origen incierto"
+      ],
+      "history_patterns": [
+        "antecedentes?\\s+de\\s+sepsis",
+        "historia\\s+de\\s+sepsis",
+        "sepsis\\s+cr[oó]nic",
+        "ingreso por\\s*$",
+        "ingresa por\\s*$",
+        "ingr[eé]s per\\s*$",
+        "(?:1[º°o]|primer)\\s*d[ií]a\\s+ingreso",
+        "reingresa por",
+        "control de bacteriemia",
+        "bacteriemia anterior",
+        "bacteriemia\\s+(?:zero|0)"
+      ],
+      "historical_narrative_patterns": [
+        "sin (?:datos|criterios) de sepsis",
+        "sense dades de sepsis",
+        "afebril.{0,40}sepsis",
+        "sin evidencia de sepsis"
+      ],
+      "acute_override_patterns": [
+        "postoperator",
+        "pod\\d",
+        "hemocultivo positiv",
+        "hc positiv",
+        "noradrenalina",
+        "vasopresor",
+        "lactato",
+        "(?<![a-záéíóúüñ])febril",
+        "fiebre",
+        "choque",
+        "shock septic",
+        "\\d+\\.\\s*sepsis",
+        "sepsis per",
+        "sepsis de foco"
+      ]
+    }
+  }
+}
