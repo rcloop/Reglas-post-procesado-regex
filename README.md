@@ -1,13 +1,24 @@
 # Reglas de post-procesado regex (catálogo)
 
-Catálogo reutilizable de **políticas declarativas**, **motores de guards/onset** y **scripts de tuning**
-extraídos del proyecto [asma-regex](https://github.com/clarabrunet/asma-regex) (detección de
-complicaciones postoperatorias en notas clínicas en español).
+Catálogo reutilizable de **políticas declarativas**, **motores de guards/onset** y **reglas
+contextuales** extraídos de proyectos de NLP clínico en español.
 
-Objetivo: copiar o adaptar estas piezas en otros proyectos de NLP clínico basados en regex +
-NegEx + composición de conceptos, sin reimplementar el trial-and-error desde cero.
+Objetivo: copiar o adaptar estas piezas en otros proyectos basados en regex + NegEx +
+composición de conceptos, o en pipelines híbridos (regex + ML + post-filtros), sin
+reimplementar el trial-and-error desde cero.
 
-## Contenido
+## Dominios incluidos
+
+Este repositorio agrupa **proyectos distintos** en carpetas separadas bajo `domains/`:
+
+| Dominio | Origen | Contenido |
+|---------|--------|-----------|
+| **Raíz** (`policies/`, `engines/`, …) | [asma-regex](https://github.com/clarabrunet/asma-regex) | 22 complicaciones postoperatorias (notas clínicas) |
+| [`domains/colonai/`](domains/colonai/) | [ColonAI](https://github.com/AaronMontM/ColonAI) | Post-filtros NER en 328 informes de colonoscopia |
+
+> **Importante:** no mezclar reglas entre dominios. El pipeline, entidades y criterios clínicos son diferentes.
+
+## Contenido (dominio asma-regex — raíz)
 
 ```
 Reglas-post-procesado-regex/
@@ -73,12 +84,29 @@ Estos módulos **no** están en este repositorio; el catálogo asume que el proy
 - Léxicos por condición (`lexicons/<slug>.txt`)
 - (Opcional) benchmark y splits para evaluación
 
+## Contenido (dominio ColonAI)
+
+```
+domains/colonai/
+├── docs/              # Catálogo C-L*, C-S*, C-E*, C-R* (location, size, entidades…)
+├── policies/          # parent_labels.json
+├── README.md
+└── SOURCE.md
+```
+
+Catálogo completo: [`domains/colonai/docs/catalogo-reglas.md`](domains/colonai/docs/catalogo-reglas.md).
+
 ## Origen y licencia
 
-Extraído del trabajo de tuning en **asma-regex** (22 complicaciones Eur J Anaesthesiol 2015).
+| Dominio | Repositorio origen |
+|---------|-------------------|
+| Complicaciones (raíz) | [clarabrunet/asma-regex](https://github.com/clarabrunet/asma-regex) |
+| Colonoscopia | [AaronMontM/ColonAI](https://github.com/AaronMontM/ColonAI) |
+
 Mantener referencia al repositorio origen al reutilizar.
 
 ## Referencias
 
-- Catálogo completo de patrones: [`docs/catalogo-reglas.md`](docs/catalogo-reglas.md)
+- Complicaciones — catálogo P0–P15: [`docs/catalogo-reglas.md`](docs/catalogo-reglas.md)
+- Colonoscopia — catálogo ColonAI: [`domains/colonai/docs/catalogo-reglas.md`](domains/colonai/docs/catalogo-reglas.md)
 - Criterios funcionales multi-eje (delirium, etc.): [`docs/criterios-funcionales.md`](docs/criterios-funcionales.md)
