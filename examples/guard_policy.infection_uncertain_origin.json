@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "slugs": {
+    "infection_uncertain_origin": {
+      "compose_excluders": [
+        "\\bcolonizaci[oó]n\\b",
+        "\\bportador (?:rectal|nasal)\\b",
+        "\\bsin criterios de sepsis\\b",
+        "\\bno (?:cumple|reúne) criterios sepsis\\b",
+        "\\bsin (?:datos|criterios) de sepsis\\b",
+        "\\bsense dades de sepsis\\b",
+        "\\breactante de fase aguda aislado\\b",
+        "\\bbacteriemia\\s+realizad",
+        "\\bbacteriemia\\s+(?:zero|0)\\b",
+        "\\brealizad[ao]\\s+bacteriemia\\b",
+        "\\bbacteriemia\\s+anterior\\b",
+        "\\bcontrol de bacteriemia\\b",
+        "\\bhigiene\\s+(?:corporal|bucodental).{0,40}\\bbacteriemia\\b",
+        "\\bhemocultivo\\s+negativ",
+        "\\bingreso por sepsis\\b",
+        "\\bingresa por sepsis\\b",
+        "\\bingr[eé]s per sepsis\\b",
+        "\\b(?:1[º°o]|primer)\\s*d[ií]a\\s+ingreso\\s+sepsis\\b",
+        "\\breingresa por\\b.{0,50}\\bsepsis\\b",
+        "\\bjet de origen incierto\\b",
+        "\\bhallazgo de.{0,40}origen incierto\\b",
+        "\\bbacteriemia\\s+(?:por|en)\\s+.{0,50}\\s+en\\s+20\\d{2}\\b"
+      ],
+      "anchor_words": [
+        "sepsis",
+        "septic",
+        "choque",
+        "shock",
+        "origen",
+        "incierto",
+        "bacteriemia",
+        "bacteremia"
+      ],
+      "weak_literals": {
+        "bacteriemia": {
+          "requires_any_in_note": [
+            "sepsis",
+            "septic",
+            "choque",
+            "shock",
+            "hemocultivo positiv",
+            "hc positiv",
+            "crecimiento",
+            "aislamiento",
+            "origen inciert",
+            "foco no"
+          ],
+          "exclude_when_any_in_note": [
+            "bacteriemia\\s+(?:zero|0)\\b",
+            "bacteriemia\\s+realizad",
+            "realizad[ao]\\s+bacteriemia",
+            "higiene.{0,50}bacteriemia\\s+(?:zero|0)",
+            "pr[oó]xima.{0,30}bacteriemia"
+          ]
+        },
+        "bacteremia": {
+          "requires_any_in_note": [
+            "sepsis",
+            "septic",
+            "choque",
+            "shock",
+            "hemocultivo positiv",
+            "hc positiv",
+            "crecimiento"
+          ],
+          "exclude_when_any_in_note": [
+            "bacteremia\\s+(?:zero|0)\\b",
+            "bacteremia\\s+realizad",
+            "realizad[ao]\\s+bacteremia"
+          ]
+        }
+      },
+      "patient_resolution_guard": {
+        "diagnosis_patterns": [
+          "sepsis",
+          "s[eè]psia",
+          "choque\\s+s[eé]ptic",
+          "shock\\s+septic",
+          "septic\\s+shock",
+          "infecci[oó]n\\s+de\\s+origen\\s+incierto",
+          "infecci[oó]n\\s+sist[eé]mica",
+          "bacteriemia"
+        ],
+        "local_negation_patterns": [
+          "descartad",
+          "sin sepsis",
+          "no sepsis",
+          "sin criterios de sepsis",
+          "sin datos de sepsis",
+          "sense dades de sepsis",
+          "bacteriemia (?:zero|0|anterior)",
+          "control de bacteriemia",
+          "(?:zero|0)\\b",
+          "realizad[ao]\\s*$",
+          "higiene.{0,40}\\s*$"
+        ],
+        "differential_patterns": [
+          "sospecha de",
+          "compatible con",
+          "\\bvs\\.?\\b"
+        ],
+        "sugestivo_prefix": "sugestivos? de",
+        "later_denial_patterns": [
+          "descartad",
+          "sin sepsis",
+          "hemocultivo negativ",
+          "no sepsis",
+          "sin criterios de sepsis",
+          "sin datos de sepsis"
+        ]
+      }
+    }
+  }
+}
