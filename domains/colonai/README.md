@@ -27,6 +27,7 @@ Ver [`docs/00-pipeline.md`](docs/00-pipeline.md).
 | Documento | Contenido |
 |-----------|-----------|
 | [`docs/catalogo-reglas.md`](docs/catalogo-reglas.md) | Índice maestro y tabla resumen |
+| [`../../docs/patrones-transversales.md`](../../docs/patrones-transversales.md) | Familias T-* compartidas con asma-regex |
 | [`docs/01-location.md`](docs/01-location.md) | Reglas de `location` (mayor volumen) |
 | [`docs/02-size.md`](docs/02-size.md) | Reglas de `size` |
 | [`docs/03-entidades.md`](docs/03-entidades.md) | `polyp`, `count`, `neoplasia`, `lumen_ocupation`, `boston` |

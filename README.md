@@ -18,6 +18,8 @@ Este repositorio agrupa **proyectos distintos** en carpetas separadas bajo `doma
 
 > **Importante:** no mezclar reglas entre dominios. El pipeline, entidades y criterios clínicos son diferentes.
 
+**Patrones compartidos (sin mezclar código):** [`docs/patrones-transversales.md`](docs/patrones-transversales.md) — familias T-HIST, T-NEG, T-ANCHOR, etc. con referencias cruzadas P0–P15 ↔ C-L*/C-E*.
+
 ## Contenido (dominio asma-regex — raíz)
 
 ```
@@ -109,4 +111,5 @@ Mantener referencia al repositorio origen al reutilizar.
 
 - Complicaciones — catálogo P0–P15: [`docs/catalogo-reglas.md`](docs/catalogo-reglas.md)
 - Colonoscopia — catálogo ColonAI: [`domains/colonai/docs/catalogo-reglas.md`](domains/colonai/docs/catalogo-reglas.md)
+- Patrones transversales entre dominios: [`docs/patrones-transversales.md`](docs/patrones-transversales.md)
 - Criterios funcionales multi-eje (delirium, etc.): [`docs/criterios-funcionales.md`](docs/criterios-funcionales.md)
